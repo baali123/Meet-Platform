@@ -14,6 +14,7 @@ import ReactDatePicker from 'react-datepicker';
 import { toast } from "sonner"
 import { Input } from './ui/input';
 import MeetingModal from './MeetingModal';
+import "react-datepicker/dist/react-datepicker.css";
 
 const initialValues = {
   dateTime: new Date(),
@@ -119,16 +120,19 @@ const MeetingTypeList = () => {
             <label className="text-base font-normal leading-[22.4px] text-sky-2">
               Select Date and Time
             </label>
-            <ReactDatePicker
-              selected={values.dateTime}
-              onChange={(date) => setValues({ ...values, dateTime: date! })}
-              showTimeSelect
-              timeFormat="HH:mm"
-              timeIntervals={15}
-              timeCaption="time"
-              dateFormat="MMMM d, yyyy h:mm aa"
-              className="w-full rounded bg-dark-3 p-2 focus:outline-none"
-            />
+           <ReactDatePicker
+            selected={values.dateTime}
+            onChange={(date) => setValues({ ...values, dateTime: date! })}
+            showTimeSelect
+            timeFormat="HH:mm"
+            timeIntervals={15}
+            timeCaption="time"
+            dateFormat="MMMM d, yyyy h:mm aa"
+            className="w-full rounded bg-[#252A41] p-2 text-white h-10 focus:outline-none focus:ring-1 focus:ring-[#0E78F9] border-none"
+            calendarClassName="bg-[#1C1F2E] border-[#252A41] text-white"
+            popperClassName="react-datepicker-dark"
+            wrapperClassName="w-full"
+          />
           </div>
         </MeetingModal>
       ) : (
