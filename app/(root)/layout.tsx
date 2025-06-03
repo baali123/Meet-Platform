@@ -1,5 +1,4 @@
 import React, { ReactNode } from 'react'
-import "./datepicker.css"
 import StreamVideoProvider from '@/Providers/StreamClientProvider'
 
 const RootLayout = ({children}: {children : ReactNode}) => {
