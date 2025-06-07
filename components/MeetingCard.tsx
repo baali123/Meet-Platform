@@ -58,19 +58,19 @@ const MeetingCard = ({
           </div>
         </div>
         {!isPreviousMeeting && (
-          <div className="flex gap-2">
-            <Button onClick={handleClick} className="rounded bg-[#0E78F9] px-6 cursor-pointer">
+          <div className="flex gap-2 mr-10">
+            <Button onClick={handleClick} className="rounded bg-[#0E78F9] px-4 cursor-pointer text-white hover:text-black">
               {buttonIcon1 && (
                 <Image src={buttonIcon1} alt="feature" width={20} height={20} />
               )}
-              &nbsp; {buttonText}
+               {buttonText}
             </Button>
             <Button
               onClick={() => {
                 navigator.clipboard.writeText(link);
                 toast.success("Link Copied");
               }}
-              className="bg-[#1E2757] px-6 text-white cursor-pointer hover:text-black group"
+              className="bg-[#1E2757] px-4 text-white cursor-pointer hover:text-black group"
             >
               <Image
                 src="/icons/copy.svg"
@@ -79,7 +79,7 @@ const MeetingCard = ({
                 height={20}
                 className="group-hover:invert-100"
               />
-              &nbsp; Copy Link
+                Copy Link
             </Button>
           </div>
         )}
