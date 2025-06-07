@@ -36,7 +36,7 @@ const MeetingTypeList = () => {
     if (!client || !user) return;
     try {
       if (!values.dateTime) {
-        toast('Please select a date and time' );
+        toast.error('Please select a date and time' );
         return;
       }
       const id = crypto.randomUUID();
@@ -57,10 +57,10 @@ const MeetingTypeList = () => {
       if (!values.description) {
         router.push(`/meeting/${call.id}`);
       }
-      toast('Meeting Created');
+      toast.success('Meeting Created');
     } catch (error) {
       console.error(error);
-      toast('Failed to create Meeting');
+      toast.error('Failed to create Meeting');
     }
   };
 
@@ -142,7 +142,7 @@ const MeetingTypeList = () => {
           title="Meeting Created"
           handleClick={() => {
             navigator.clipboard.writeText(meetingLink);
-            toast('Link Copied');
+            toast.success('Link Copied');
           }}
           image={'/icons/checked.svg'}
           buttonIcon="/icons/copy.svg"
