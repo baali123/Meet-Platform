@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import {
   useCall,
   useCallStateHooks,
-  Call,
+  // Call,
   CallTranscriptionReadyEvent,
 } from '@stream-io/video-react-sdk';
 
