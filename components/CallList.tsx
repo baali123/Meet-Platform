@@ -25,33 +25,21 @@ interface EnhancedCallRecording extends Omit<CallRecording, 'id'> {
 }
 
 // Helper function to safely format dates
-const formatDate = (dateValue: any): string => {
+const formatDate = (dateValue: Date | string | number | null | undefined): string => {
   if (!dateValue) return '';
-  
   try {
-    // If it's already a string, return it
-    if (typeof dateValue === 'string') {
-      return dateValue;
-    }
-    
-    // If it has a toLocaleString method, use it
-    if (dateValue && typeof dateValue.toLocaleString === 'function') {
+    if (typeof dateValue === 'string') return dateValue;
+    if (typeof dateValue === 'number') return new Date(dateValue).toLocaleString();
+    if (dateValue instanceof Date && !isNaN(dateValue.getTime())) {
       return dateValue.toLocaleString();
     }
-    
-    // If we can create a Date from it, do so
-    const date = new Date(dateValue);
-    if (!isNaN(date.getTime())) {
-      return date.toLocaleString();
-    }
-    
-    // Otherwise just stringify it
     return String(dateValue);
   } catch (error) {
-    console.error("Error formatting date:", error);
+    console.error('Error formatting date:', error);
     return '';
   }
 };
+
 
 const CallList = ({ type }: { type: 'ended' | 'upcoming' | 'recordings' }) => {
   const router = useRouter();

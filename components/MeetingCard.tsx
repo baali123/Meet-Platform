@@ -38,7 +38,7 @@ const MeetingCard = ({
   icon,
   title,
   date,
-  isPreviousMeeting,
+  // isPreviousMeeting,
   buttonIcon1,
   handleClick,
   link,
@@ -84,7 +84,7 @@ const MeetingCard = ({
             try {
               return JSON.parse(line);
             } catch (e) {
-              console.warn('Error parsing line:', line);
+              console.warn('Error parsing line:', e, line);
               return null;
             }
           }).filter(Boolean);

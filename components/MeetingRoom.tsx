@@ -112,7 +112,7 @@ import {
   CallingState,
   PaginatedGridLayout,
   SpeakerLayout,
-  useCall,
+  // useCall,
   useCallStateHooks,
 } from '@stream-io/video-react-sdk';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -142,7 +142,7 @@ const MeetingRoom = () => {
   const [showTranscriptions, setShowTranscriptions] = useState(false);
   
   // Move hooks inside the component body
-  const call = useCall();
+  // const call = useCall();
   const { useCallCallingState, useIsCallTranscribingInProgress } = useCallStateHooks();
   const callingState = useCallCallingState();
   const isTranscribing = useIsCallTranscribingInProgress();
