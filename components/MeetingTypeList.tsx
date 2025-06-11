@@ -46,7 +46,14 @@ const MeetingTypeList = () => {
         values.dateTime.toISOString() || new Date(Date.now()).toISOString();
       const description = values.description || 'Instant Meeting';
       await call.getOrCreate({
+
         data: {
+          settings_override:{
+            transcription : {
+              language: "en",
+              mode: "available"
+            }
+          },
           starts_at: startsAt,
           custom: {
             description,
