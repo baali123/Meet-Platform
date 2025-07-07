@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Meet Platform
+
+Meet Platform is a modern, full-stack video meeting web application built with Next.js, React, and Stream Video SDK. It allows users to create, join, and schedule video meetings, manage recordings, and collaborate in real-time with a beautiful, responsive UI.
+
+## Features
+
+- **Instant Meetings:** Start a meeting with a single click.
+- **Join Meetings:** Join meetings via invitation links.
+- **Schedule Meetings:** Plan meetings for the future with 15-minute time slot validation.
+- **Meeting Recordings:** View and manage past meeting recordings.
+- **Personal Room:** Access your own dedicated meeting space.
+- **Transcription:** Enable live transcription for meetings (if supported).
+- **Responsive Design:** Works seamlessly on desktop and mobile devices.
+- **Authentication:** Secure sign-in and sign-up with Clerk.
+- **Modern UI:** Built with custom and shadcn/ui components for a sleek look.
+
+## Tech Stack
+
+- **Frontend:** Next.js 14, React 18, TypeScript
+- **UI Components:** shadcn/ui, Tailwind CSS
+- **Video SDK:** [Stream Video React SDK](https://getstream.io/video/)
+- **Authentication:** [Clerk](https://clerk.com/)
+- **Date Picker:** react-datepicker
+- **Notifications:** sonner
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Installation
+
+1. **Clone the repository:**
+   ```sh
+   git clone <your-repo-url>
+   cd meet-platform
+   ```
+2. **Install dependencies:**
+   ```sh
+   npm install
+   # or
+   yarn install
+   ```
+3. **Set up environment variables:**
+   - Create a `.env.local` file in the root directory.
+   - Add the following variables:
+     ```env
+     NEXT_PUBLIC_BASE_URL=http://localhost:3000
+     STREAM_API_KEY=your_stream_api_key
+     CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+     CLERK_SECRET_KEY=your_clerk_secret_key
+     ```
+   - Replace the values with your actual API keys.
+
+4. **Run the development server:**
+   ```sh
+   npm run dev
+   # or
+   yarn dev
+   ```
+   The app will be available at [http://localhost:3000](http://localhost:3000).
+
+## Project Structure
+
+```
+meet-platform/
+├── app/                # Next.js app directory (routing, pages, layouts)
+├── components/         # Reusable React components
+├── hooks/              # Custom React hooks
+├── lib/                # Utility functions
+├── Providers/          # Context and providers
+├── Constants/          # App constants
+├── public/             # Static assets (icons, images)
+├── actions/            # Server actions
+├── ...                 # Config files, etc.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `npm run dev` — Start the development server
+- `npm run build` — Build for production
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Customization
+- **UI:** Modify or extend components in the `components/` directory.
+- **Meeting Logic:** Update meeting logic in `MeetingTypeList.tsx` and related files.
+- **Authentication:** Configure Clerk settings in the Clerk dashboard.
 
-## Learn More
+## Contributing
 
-To learn more about Next.js, take a look at the following resources:
+Contributions are welcome! Please open issues or submit pull requests for improvements and bug fixes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project is licensed under the MIT License.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Built with ❤️ using Next.js, Stream, and Clerk.**
