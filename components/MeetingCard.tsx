@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { avatarImages } from "@/Constants";
 import { toast } from "sonner";
@@ -38,7 +37,6 @@ const MeetingCard = ({
   icon,
   title,
   date,
-  buttonIcon1,
   handleClick,
   link,
   buttonText,

@@ -30,12 +30,6 @@ const MeetingTypeList = () => {
   const client = useStreamVideoClient();
   const { user } = useUser();
 
-  // Function to validate if the selected date/time is in the past
-  const isDateTimeValid = (dateTime: Date): boolean => {
-    const now = new Date();
-    return dateTime > now;
-  };
-
   // Function to get the next valid time slot (in 15-minute intervals)
   const getNextValidTimeSlot = () => {
     const now = new Date();
