@@ -26,7 +26,7 @@ export const useGetCalls = () => {
             ],
           },
         });
-
+console.log( 'calls', calls);
         setCalls(calls);
       } catch (error) {
         console.error(error);

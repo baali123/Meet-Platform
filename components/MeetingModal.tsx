@@ -1,6 +1,7 @@
 "use client";
+
 import { ReactNode } from "react";
-import { Dialog, DialogContent } from "./ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import Image from "next/image";
@@ -9,6 +10,7 @@ interface MeetingModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
+  dialogTitle?: string; // Added for accessibility
   className?: string;
   children?: ReactNode;
   handleClick?: () => void;
@@ -23,6 +25,7 @@ const MeetingModal = ({
   isOpen,
   onClose,
   title,
+  dialogTitle,
   className,
   children,
   handleClick,
@@ -32,9 +35,15 @@ const MeetingModal = ({
   // buttonClassName,
   buttonIcon,
 }: MeetingModalProps) => {
+  // Use the provided dialogTitle or fall back to the visible title
+  const accessibleTitle = dialogTitle || title;
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="flex w-full max-w-[520px] flex-col gap-6 border-none bg-[#1C1F2E] px-6 py-9 text-white">
+        {/* This DialogTitle is required for accessibility */}
+        <DialogTitle className="sr-only">{accessibleTitle}</DialogTitle>
+        
         <div className="flex flex-col gap-6">
           {image && (
             <div className="flex justify-center">

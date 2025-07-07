@@ -38,7 +38,6 @@ const MeetingCard = ({
   icon,
   title,
   date,
-  // isPreviousMeeting,
   buttonIcon1,
   handleClick,
   link,
@@ -98,7 +97,7 @@ const MeetingCard = ({
           // Format the transcription content for display
           const formattedText = parsedLines.map(line => {
             const speaker = line.speaker_id || 'Speaker';
-            const time = line.start_time ? new Date(line.start_time).toLocaleTimeString() : 'Unknown time';
+            const time = line.start_ts ? new Date(line.start_ts).toLocaleTimeString() : 'Unknown time';
             return `[${time}] ${speaker}: ${line.text || ''}`;
           }).join('\n');
           
@@ -137,6 +136,7 @@ const MeetingCard = ({
 
   return (
     <section className="flex min-h-[258px] w-full flex-col justify-between rounded-[14px] bg-[#1C1F2E] px-5 py-8 xl:max-w-[568px]">
+      {/* Top section with title and metadata */}
       <article className="flex flex-col gap-5">
         <div className="flex justify-between items-center">
           <Image src={icon} alt="recording" width={28} height={28} />
@@ -148,37 +148,44 @@ const MeetingCard = ({
         </div>
         <div className="flex justify-between">
           <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-bold">{title}</h1>
-            <p className="text-base font-normal">{date}</p>
+            <h1 className="text-xl md:text-2xl font-bold line-clamp-2">{title}</h1>
+            <p className="text-sm md:text-base font-normal">{date}</p>
           </div>
         </div>
       </article>
-      <article className={cn("flex justify-center relative", {})}>
-        <div className="relative flex w-full max-sm:hidden">
-          {avatarImages.map((img, index) => (
-            <Image
-              key={index}
-              src={img}
-              alt="attendees"
-              width={40}
-              height={40}
-              className={cn("rounded-full", { absolute: index > 0 })}
-              style={{ top: 0, left: index * 28 }}
-            />
-          ))}
-          <div className="flex-center absolute left-[136px] size-10 rounded-full border-[5px] border-[#252A41] bg-[#1E2757]">
-            +5
+      
+      {/* Bottom section */}
+      <article className="mt-6">
+        {/* Buttons with profile images on the left */}
+        <div className="flex justify-between items-center">
+          {/* Avatar stack */}
+          <div className="flex -space-x-2">
+            {avatarImages.slice(0, 4).map((img, index) => (
+              <Image
+                key={index}
+                src={img}
+                alt={`attendee-${index}`}
+                width={40}
+                height={40}
+                className="rounded-full border-2 border-[#1C1F2E]"
+              />
+            ))}
+            {avatarImages.length > 4 && (
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1E2757] text-white text-xs">
+                +5
+              </div>
+            )}
           </div>
         </div>
-        <div className="flex gap-2 mr-10">
+        
+        {/* Action buttons stacked vertically */}
+        <div className="flex flex-col gap-2 mt-4">
           <Button 
             onClick={handleClick} 
-            className="rounded bg-[#0E78F9] px-4 cursor-pointer text-white hover:text-black"
+            className="rounded bg-[#0E78F9] py-2 text-white hover:bg-[#0A62D0] justify-center"
           >
-            {buttonIcon1 && (
-              <Image src={buttonIcon1} alt="feature" width={20} height={20} />
-            )}
-            {buttonText}
+            <span className="mr-2">▶</span>
+            {buttonText || "Play"}
           </Button>
           
           <Button
@@ -186,27 +193,27 @@ const MeetingCard = ({
               navigator.clipboard.writeText(link);
               toast.success("Link Copied");
             }}
-            className="bg-[#1E2757] px-4 text-white cursor-pointer hover:text-black group"
+            className="bg-[#1E2757] py-2 text-white hover:bg-[#2A3A6A] justify-center"
           >
             <Image
               src="/icons/copy.svg"
-              alt="feature"
-              width={20}
-              height={20}
-              className="group-hover:invert-100"
+              alt="copy"
+              width={18}
+              height={18}
+              className="mr-2"
             />
             Copy Link
           </Button>
           
-          {/* Transcription Button - Only show if transcriptions are available */}
+          {/* Transcription Button */}
           {hasTranscriptions && transcriptions && transcriptions.length > 0 && (
             <Dialog>
               <DialogTrigger asChild>
                 <Button
-                  className="bg-[#1E2757] px-4 text-white cursor-pointer hover:text-black group"
+                  className="bg-[#1E2757] py-2 text-white hover:bg-[#2A3A6A] justify-center"
                   onClick={() => fetchTranscriptionContent(transcriptions[0].url)}
                 >
-                  <FileText size={20} className="mr-2" />
+                  <FileText size={18} className="mr-2" />
                   View Transcript
                 </Button>
               </DialogTrigger>
